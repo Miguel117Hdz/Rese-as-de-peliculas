@@ -1,0 +1,78 @@
+@model IEnumerable<Resenas.Models.Resena>
+
+@{
+    ViewData["Title"] = "Reseñas";
+}
+
+<h1>Reseñas</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear Nueva</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                Película
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UsuarioId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Texto)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Puntuacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estado)
+            </th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Pelicula.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UsuarioId)
+            </td>
+            <td>
+                @{
+                    var textoCorto = item.Texto.Length > 50 ? item.Texto.Substring(0, 50) + "..." : item.Texto;
+                }
+                @textoCorto
+            </td>
+            <td>
+                <span class="badge bg-warning">@Html.DisplayFor(modelItem => item.Puntuacion) ⭐</span>
+            </td>
+            <td>
+                @{
+                    var badgeClass = item.Estado switch
+                    {
+                        Resenas.Models.EstadoResena.Pendiente => "bg-warning",
+                        Resenas.Models.EstadoResena.Aprobada => "bg-success",
+                        Resenas.Models.EstadoResena.Rechazada => "bg-danger",
+                        _ => "bg-secondary"
+                    };
+                }
+                <span class="badge @badgeClass">@Html.DisplayFor(modelItem => item.Estado)</span>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

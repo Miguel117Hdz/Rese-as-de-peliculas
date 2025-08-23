@@ -1,0 +1,77 @@
+@model Resenas.Models.Reporte
+
+@{
+    ViewData["Title"] = "Detalles de Reporte";
+}
+
+<h1>Detalles</h1>
+
+<div>
+    <h4>Reporte</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            Película
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Resena.Pelicula.Titulo)
+        </dd>
+        <dt class="col-sm-2">
+            Usuario de la Reseña
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Resena.UsuarioId)
+            <span class="badge bg-warning">@Html.DisplayFor(model => model.Resena.Puntuacion)⭐</span>
+        </dd>
+        <dt class="col-sm-2">
+            Texto de la Reseña
+        </dt>
+        <dd class="col-sm-10">
+            <div class="card">
+                <div class="card-body">
+                    @Html.DisplayFor(model => model.Resena.Texto)
+                </div>
+            </div>
+        </dd>
+        <dt class="col-sm-2">
+            Estado de la Reseña
+        </dt>
+        <dd class="col-sm-10">
+            @{
+                var badgeClass = Model.Resena.Estado switch
+                {
+                    Resenas.Models.EstadoResena.Pendiente => "bg-warning",
+                    Resenas.Models.EstadoResena.Aprobada => "bg-success",
+                    Resenas.Models.EstadoResena.Rechazada => "bg-danger",
+                    _ => "bg-secondary"
+                };
+            }
+            <span class="badge @badgeClass fs-6">@Html.DisplayFor(model => model.Resena.Estado)</span>
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Motivo)
+        </dt>
+        <dd class="col-sm-10">
+            <div class="alert alert-warning">
+                <strong>Motivo del reporte:</strong><br />
+                @Html.DisplayFor(model => model.Motivo)
+            </div>
+        </dd>
+        <dt class="col-sm-2">
+            Fecha del Reporte
+        </dt>
+        <dd class="col-sm-10">
+            @Model.FechaReporte.ToString("dd/MM/yyyy HH:mm:ss")
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Editar</a> |
+    <a asp-action="Index">Volver a la lista</a>
+</div>

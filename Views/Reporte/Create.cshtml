@@ -1,0 +1,46 @@
+@model Resenas.Models.Reporte
+
+@{
+    ViewData["Title"] = "Crear Reporte";
+}
+
+<h1>Crear Reporte</h1>
+
+<h4>Reporte</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="ResenaId" class="control-label">Reseña</label>
+                <select asp-for="ResenaId" class="form-control" asp-items="ViewBag.ResenaId" required>
+                    <option value="">-- Seleccionar Reseña --</option>
+                </select>
+                <span asp-validation-for="ResenaId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Motivo" class="control-label">Motivo del Reporte</label>
+                <textarea asp-for="Motivo" class="form-control" rows="4" required placeholder="Describe el motivo del reporte..."></textarea>
+                <span asp-validation-for="Motivo" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="FechaReporte" class="control-label">Fecha del Reporte</label>
+                <input asp-for="FechaReporte" class="form-control" type="datetime-local" />
+                <span asp-validation-for="FechaReporte" class="text-danger"></span>
+                <small class="form-text text-muted">Se asignará automáticamente la fecha actual si se deja vacío.</small>
+            </div>
+            <div class="form-group mb-3">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

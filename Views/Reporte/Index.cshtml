@@ -1,0 +1,64 @@
+@model IEnumerable<Resenas.Models.Reporte>
+
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<h1>Reportes</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear Nuevo</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                Película
+            </th>
+            <th>
+                Usuario de la Reseña
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Motivo)
+            </th>
+            <th>
+                Fecha Reporte
+            </th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Resena.Pelicula.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Resena.UsuarioId)
+                <span class="badge bg-secondary">@Html.DisplayFor(modelItem => item.Resena.Puntuacion)⭐</span>
+            </td>
+            <td>
+                @{
+                    var motivoCorto = item.Motivo.Length > 50 ? item.Motivo.Substring(0, 50) + "..." : item.Motivo;
+                }
+                @motivoCorto
+            </td>
+            <td>
+                @item.FechaReporte.ToString("dd/MM/yyyy HH:mm")
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

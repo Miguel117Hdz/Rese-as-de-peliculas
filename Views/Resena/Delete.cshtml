@@ -1,0 +1,66 @@
+@model Resenas.Models.Resena
+
+@{
+    ViewData["Title"] = "Eliminar Reseña";
+}
+
+<h1>Eliminar</h1>
+
+<h3>¿Está seguro que desea eliminar esta reseña?</h3>
+<div>
+    <h4>Reseña</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            Película
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Pelicula.Titulo)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.UsuarioId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.UsuarioId)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Texto)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Texto)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Puntuacion)
+        </dt>
+        <dd class="col-sm-10">
+            <span class="badge bg-warning">@Html.DisplayFor(model => model.Puntuacion) ⭐</span>
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class="col-sm-10">
+            @{
+                var badgeClass = Model.Estado switch
+                {
+                    Resenas.Models.EstadoResena.Pendiente => "bg-warning",
+                    Resenas.Models.EstadoResena.Aprobada => "bg-success",
+                    Resenas.Models.EstadoResena.Rechazada => "bg-danger",
+                    _ => "bg-secondary"
+                };
+            }
+            <span class="badge @badgeClass">@Html.DisplayFor(model => model.Estado)</span>
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+        <a asp-action="Index">Volver a la lista</a>
+    </form>
+</div>

@@ -1,0 +1,67 @@
+@model Resenas.Models.Resena
+
+@{
+    ViewData["Title"] = "Detalles de Reseña";
+}
+
+<h1>Detalles</h1>
+
+<div>
+    <h4>Reseña</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            Película
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Pelicula.Titulo)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.UsuarioId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.UsuarioId)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Texto)
+        </dt>
+        <dd class="col-sm-10">
+            <div class="card">
+                <div class="card-body">
+                    @Html.DisplayFor(model => model.Texto)
+                </div>
+            </div>
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Puntuacion)
+        </dt>
+        <dd class="col-sm-10">
+            <span class="badge bg-warning fs-6">@Html.DisplayFor(model => model.Puntuacion) ⭐</span>
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class="col-sm-10">
+            @{
+                var badgeClass = Model.Estado switch
+                {
+                    Resenas.Models.EstadoResena.Pendiente => "bg-warning",
+                    Resenas.Models.EstadoResena.Aprobada => "bg-success",
+                    Resenas.Models.EstadoResena.Rechazada => "bg-danger",
+                    _ => "bg-secondary"
+                };
+            }
+            <span class="badge @badgeClass fs-6">@Html.DisplayFor(model => model.Estado)</span>
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Editar</a> |
+    <a asp-action="Index">Volver a la lista</a>
+</div>
